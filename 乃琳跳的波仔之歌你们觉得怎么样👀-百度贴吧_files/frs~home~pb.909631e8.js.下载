@@ -1,0 +1,1157 @@
+(window.webpackJsonp = window.webpackJsonp || []).push([
+    ['core:3'],
+    {
+        'core:1411': function (e, t, a) {},
+        'core:1412': function (e, t, a) {
+            'use strict';
+            a.d(t, 'a', function () {
+                return m;
+            });
+            var i = a('core:4'),
+                n = a('core:213'),
+                o = a('m:c:dfe18')._typeof,
+                r = function () {
+                    return (r =
+                        Object.assign ||
+                        function (e) {
+                            for (var t, a = 1, i = arguments.length; a < i; a++)
+                                for (var n in (t = arguments[a]))
+                                    Object.prototype.hasOwnProperty.call(t, n) && (e[n] = t[n]);
+                            return e;
+                        }).apply(this, arguments);
+                },
+                l = a('m:c:e8b1d'),
+                s = l.computed,
+                d = l.onUnmounted,
+                c = l.ref,
+                u = a('m:c:095a9').tiebaTrack,
+                v = function (e, t) {
+                    return (null == e ? void 0 : e[t]) || null;
+                },
+                f = function (e, t) {
+                    return Object(i.i)(e, function (e) {
+                        return e.isAdvert && e.id === t;
+                    });
+                },
+                m = function (e, t) {
+                    var a = c(null),
+                        l = s(function () {
+                            return e.value.filter(function (e) {
+                                return e.isAdvert;
+                            });
+                        }),
+                        m = s(function () {
+                            return l.value.length;
+                        });
+                    !(function () {
+                        if (Object(i.D)()) {
+                            a.value = new IntersectionObserver(
+                                function (s) {
+                                    for (
+                                        var d,
+                                            c,
+                                            p,
+                                            b,
+                                            h,
+                                            y,
+                                            g,
+                                            _,
+                                            C = function (o) {
+                                                if (o.isIntersecting) {
+                                                    try {
+                                                        if (
+                                                            !(null === (d = null == o ? void 0 : o.target) ||
+                                                            void 0 === d
+                                                                ? void 0
+                                                                : d.hasAttribute('has-exposed'))
+                                                        ) {
+                                                            var s = JSON.parse(
+                                                                (null === (c = null == o ? void 0 : o.target) ||
+                                                                void 0 === c
+                                                                    ? void 0
+                                                                    : c.getAttribute('data-track')) || '{}'
+                                                            );
+                                                            null == u ||
+                                                                u.ubcAdView({
+                                                                    value: 'feed_ad_inventory',
+                                                                    ext: { commonParams: r({}, s) }
+                                                                }),
+                                                                u.view(r({ key: 'feed_ad_inventory' }, s)),
+                                                                0 === s.obj_type &&
+                                                                    (null == u ||
+                                                                        u.ubcAdView({
+                                                                            value: 'feed_ad_show',
+                                                                            ext: { commonParams: r({}, s) }
+                                                                        }),
+                                                                    u.view(r({ key: 'feed_ad_show' }, s))),
+                                                                null === (p = null == o ? void 0 : o.target) ||
+                                                                    void 0 === p ||
+                                                                    p.setAttribute('has-exposed', '');
+                                                        }
+                                                    } catch (e) {}
+                                                    var C =
+                                                            null ===
+                                                                (h =
+                                                                    null === (b = o.target) || void 0 === b
+                                                                        ? void 0
+                                                                        : b.children) || void 0 === h
+                                                                ? void 0
+                                                                : h[0],
+                                                        V =
+                                                            null === (y = null == C ? void 0 : C.dataset) ||
+                                                            void 0 === y
+                                                                ? void 0
+                                                                : y.id,
+                                                        k =
+                                                            null === (g = null == C ? void 0 : C.dataset) ||
+                                                            void 0 === g
+                                                                ? void 0
+                                                                : g.adindex,
+                                                        P = !V || k < 0,
+                                                        j = m.value - 1 - k <= 1,
+                                                        T = t.value >= m.value - 1;
+                                                    if (P || j || T) return 'continue';
+                                                    for (var w = [], O = t.value, E = O + 2, A = O + 1; A <= E; A++) {
+                                                        var x = v(l.value, A),
+                                                            D = (null == x ? void 0 : x.id) || '',
+                                                            R = f(e.value, D);
+                                                        x &&
+                                                            -1 !== R &&
+                                                            (w.push({
+                                                                pid: null == x ? void 0 : x.pid,
+                                                                dataIndex: R,
+                                                                adFloor: 6 * A + A + 2
+                                                            }),
+                                                            (t.value = A));
+                                                    }
+                                                    if (0 === w.length)
+                                                        return (
+                                                            null === (_ = a.value) ||
+                                                                void 0 === _ ||
+                                                                _.unobserve(o.target),
+                                                            { value: void 0 }
+                                                        );
+                                                    var M = w.map(function (e) {
+                                                        var t = e.pid,
+                                                            a = e.dataIndex,
+                                                            i = e.adFloor;
+                                                        return Object(n.a)({ pid: t, adFloor: i })
+                                                            .then(function (e) {
+                                                                return { instance: e, dataIndex: a };
+                                                            })
+                                                            .catch(function (e) {
+                                                                return console.error('广告加载失败 ' + t, e), null;
+                                                            });
+                                                    });
+                                                    Object(i.a)(M)
+                                                        .then(function (t) {
+                                                            var i;
+                                                            t.forEach(function (t) {
+                                                                if ('fulfilled' === t.status && t.value) {
+                                                                    var a = t.value,
+                                                                        i = a.instance,
+                                                                        n = a.dataIndex;
+                                                                    e.value[n].adInstance = i;
+                                                                }
+                                                            }),
+                                                                null === (i = a.value) ||
+                                                                    void 0 === i ||
+                                                                    i.unobserve(o.target);
+                                                        })
+                                                        .catch(function (e) {
+                                                            var t;
+                                                            console.error('广告加载失败', e),
+                                                                null === (t = a.value) ||
+                                                                    void 0 === t ||
+                                                                    t.unobserve(o.target);
+                                                        });
+                                                }
+                                            },
+                                            V = 0,
+                                            k = s;
+                                        V < k.length;
+                                        V++
+                                    ) {
+                                        var P = C(k[V]);
+                                        if ('object' === o(P)) return P.value;
+                                    }
+                                },
+                                { threshold: 0.2, rootMargin: '0px' }
+                            );
+                        }
+                    })();
+                    return (
+                        d(function () {
+                            var e;
+                            Object(i.D)() && (null === (e = a.value) || void 0 === e || e.disconnect());
+                        }),
+                        {
+                            handleObserve: function (e) {
+                                var t;
+                                Object(i.D)() && (null === (t = a.value) || void 0 === t || t.observe(e));
+                            }
+                        }
+                    );
+                };
+        },
+        'core:1434': function (e, t, a) {
+            'use strict';
+            a.d(t, 'a', function () {
+                return s;
+            });
+            var i = a('m:c:dfe18')._defineProperty,
+                n = a('m:c:dfe18')._classCallCheck,
+                o = a('m:c:dfe18')._createClass;
+            function r(e, t) {
+                var a = Object.keys(e);
+                if (Object.getOwnPropertySymbols) {
+                    var i = Object.getOwnPropertySymbols(e);
+                    t &&
+                        (i = i.filter(function (t) {
+                            return Object.getOwnPropertyDescriptor(e, t).enumerable;
+                        })),
+                        a.push.apply(a, i);
+                }
+                return a;
+            }
+            function l(e) {
+                for (var t = 1; t < arguments.length; t++) {
+                    var a = null != arguments[t] ? arguments[t] : {};
+                    t % 2
+                        ? r(Object(a), !0).forEach(function (t) {
+                              i(e, t, a[t]);
+                          })
+                        : Object.getOwnPropertyDescriptors
+                        ? Object.defineProperties(e, Object.getOwnPropertyDescriptors(a))
+                        : r(Object(a)).forEach(function (t) {
+                              Object.defineProperty(e, t, Object.getOwnPropertyDescriptor(a, t));
+                          });
+                }
+                return e;
+            }
+            var s = (function () {
+                return o(
+                    function e() {
+                        n(this, e),
+                            (this.currentPlayingVideo = null),
+                            (this.observedVideos = new Map()),
+                            (this.playTimers = new Map()),
+                            (this.playDelay = 1e3),
+                            (this.fullyVisibleObserver = null),
+                            (this.fullyVisibleVideos = []),
+                            (this.globalMutedStatus = !0),
+                            this.init();
+                    },
+                    [
+                        {
+                            key: 'init',
+                            value: function () {
+                                this.initObservers(), this.bindEvents();
+                            }
+                        },
+                        {
+                            key: 'initObservers',
+                            value: function () {
+                                this.fullyVisibleObserver = new IntersectionObserver(
+                                    this.handleFullyVisibleIntersection.bind(this),
+                                    { threshold: [0.5, 0.98], rootMargin: '0px' }
+                                );
+                            }
+                        },
+                        {
+                            key: 'handleFullyVisibleIntersection',
+                            value: function (e) {
+                                var t = this;
+                                e.forEach(function (e) {
+                                    var a = e.target,
+                                        i = t.observedVideos.get(a);
+                                    i && e.intersectionRatio >= 0.97
+                                        ? t.fullyVisibleVideos.find(function (e) {
+                                              return e === i;
+                                          }) || t.fullyVisibleVideos.push(i)
+                                        : i && e.intersectionRatio <= 0.5
+                                        ? ((t.fullyVisibleVideos = t.fullyVisibleVideos.filter(function (e) {
+                                              return e !== i;
+                                          })),
+                                          t.currentPlayingVideo === a && t.pauseVideo(t.currentPlayingVideo),
+                                          t.clearVideoTimer(a))
+                                        : t.clearVideoTimer(a);
+                                }),
+                                    this.selectBestVideoToPlay();
+                            }
+                        },
+                        {
+                            key: 'selectBestVideoToPlay',
+                            value: function () {
+                                var e = this;
+                                if (0 !== this.fullyVisibleVideos.length) {
+                                    var t = window.innerHeight;
+                                    setTimeout(function () {
+                                        var a = e.fullyVisibleVideos
+                                            .map(function (e) {
+                                                var a,
+                                                    i,
+                                                    n =
+                                                        t -
+                                                        (null == e ||
+                                                        null === (a = e.videoElement) ||
+                                                        void 0 === a ||
+                                                        null === (i = a.getBoundingClientRect()) ||
+                                                        void 0 === i
+                                                            ? void 0
+                                                            : i.bottom);
+                                                return l(
+                                                    l({}, e),
+                                                    {},
+                                                    { distanceToBottom: n, score: n >= 0 ? n : Math.abs(n) + 1e3 }
+                                                );
+                                            })
+                                            .reduce(function (e, t) {
+                                                return e
+                                                    ? (null == t ? void 0 : t.score) < (null == e ? void 0 : e.score)
+                                                        ? t
+                                                        : e
+                                                    : t;
+                                            }, null);
+                                        a && Object.keys(a).length && e.scheduleVideoPlay(a);
+                                    }, 50);
+                                } else this.currentPlayingVideo && this.pauseVideo(this.currentPlayingVideo);
+                            }
+                        },
+                        {
+                            key: 'scheduleVideoPlay',
+                            value: function (e) {
+                                var t = this,
+                                    a = e.videoElement;
+                                if (this.currentPlayingVideo !== a && !this.playTimers.has(a)) {
+                                    this.clearAllVideoTimers();
+                                    var i = setTimeout(function () {
+                                        t.playVideo(e), t.playTimers.delete(a);
+                                    }, this.playDelay);
+                                    this.playTimers.set(a, i);
+                                }
+                            }
+                        },
+                        {
+                            key: 'playVideo',
+                            value: function (e) {
+                                var t,
+                                    a = null == e ? void 0 : e.videoElement;
+                                this.currentPlayingVideo &&
+                                    this.currentPlayingVideo !== a &&
+                                    this.pauseVideo(this.currentPlayingVideo),
+                                    +(null == a || null === (t = a.dataset) || void 0 === t ? void 0 : t.videoThread) &&
+                                        (a.muted = this.globalMutedStatus),
+                                    a.paused && a.play(),
+                                    (this.currentPlayingVideo = a);
+                            }
+                        },
+                        {
+                            key: 'registerVideo',
+                            value: function (e) {
+                                if (!this.observedVideos.has(e)) {
+                                    var t = { videoElement: e };
+                                    this.observedVideos.set(e, t), this.fullyVisibleObserver.observe(e);
+                                }
+                            }
+                        },
+                        {
+                            key: 'unregisterVideo',
+                            value: function (e) {
+                                var t = this.observedVideos.get(e);
+                                t &&
+                                    (this.fullyVisibleObserver.unobserve(t.videoElement),
+                                    this.clearVideoTimer(e),
+                                    this.currentPlayingVideo === e && this.pauseVideo(e),
+                                    this.observedVideos.delete(e));
+                            }
+                        },
+                        {
+                            key: 'pauseVideo',
+                            value: function (e) {
+                                e && !e.paused && (e.pause(), (this.currentPlayingVideo = null));
+                            }
+                        },
+                        {
+                            key: 'clearVideoTimer',
+                            value: function (e) {
+                                var t = this.playTimers.get(e);
+                                t && (clearTimeout(t), this.playTimers.delete(e));
+                            }
+                        },
+                        {
+                            key: 'clearAllVideoTimers',
+                            value: function () {
+                                this.playTimers.forEach(function (e, t) {
+                                    clearTimeout(e);
+                                }),
+                                    this.playTimers.clear();
+                            }
+                        },
+                        {
+                            key: 'bindEvents',
+                            value: function () {
+                                var e = this;
+                                document.addEventListener('visibilitychange', function () {
+                                    document.hidden && e.currentPlayingVideo
+                                        ? e.pauseVideo(e.currentPlayingVideo)
+                                        : e.selectBestVideoToPlay();
+                                });
+                            }
+                        },
+                        {
+                            key: 'setMutedStatus',
+                            value: function (e) {
+                                this.globalMutedStatus = e;
+                            }
+                        },
+                        {
+                            key: 'setCurrentplayingVideo',
+                            value: function (e) {
+                                this.clearAllVideoTimers();
+                                var t = this.observedVideos.get(e);
+                                this.playVideo(t);
+                            }
+                        },
+                        {
+                            key: 'reset',
+                            value: function () {
+                                var e = this;
+                                this.pauseVideo(this.currentPlayingVideo),
+                                    (this.currentPlayingVideo = null),
+                                    this.clearAllVideoTimers(),
+                                    this.observedVideos.forEach(function (t, a) {
+                                        e.unregisterVideo(a);
+                                    }),
+                                    this.fullyVisibleObserver.disconnect();
+                            }
+                        }
+                    ]
+                );
+            })();
+        },
+        'core:1539': function (e, t, a) {
+            'use strict';
+            var i = a('core:1546'),
+                n = a('core:524'),
+                o = a.n(n),
+                r = function () {
+                    return (r =
+                        Object.assign ||
+                        function (e) {
+                            for (var t, a = 1, i = arguments.length; a < i; a++)
+                                for (var n in (t = arguments[a]))
+                                    Object.prototype.hasOwnProperty.call(t, n) && (e[n] = t[n]);
+                            return e;
+                        }).apply(this, arguments);
+                },
+                l = a('m:c:e8b1d'),
+                s = l.defineComponent,
+                d = l.ref,
+                c = l.onMounted,
+                u = l.onBeforeUnmount,
+                v = l.watch,
+                f = a('m:c:095a9').tiebaTrack,
+                m = s({
+                    name: 'PCAdvCard',
+                    props: {
+                        fr: { type: String, default: '' },
+                        data: {
+                            type: Object,
+                            default: function () {
+                                return {};
+                            }
+                        },
+                        adHeight: { type: Number, default: 256 },
+                        adWidth: { type: Number, default: 455 },
+                        videoPlayerInstance: { type: Object, default: null },
+                        adCommonTrackParams: {
+                            type: Object,
+                            default: function () {
+                                return {};
+                            }
+                        }
+                    },
+                    components: {},
+                    setup: function (e, t) {
+                        var a = t.emit,
+                            n = t.root,
+                            l = d(!0),
+                            s = d(null),
+                            m = d(null),
+                            p = d(null),
+                            b = d(null),
+                            h = d(null),
+                            y = d(null),
+                            g = d(null),
+                            _ = null;
+                        v(
+                            function () {
+                                return e.data.adInstance;
+                            },
+                            function (t, a) {
+                                t &&
+                                    t !== a &&
+                                    n.$nextTick(function () {
+                                        !(function (t) {
+                                            var a,
+                                                i = s.value;
+                                            if (i) {
+                                                try {
+                                                    var o =
+                                                            null === (a = null == s ? void 0 : s.value) || void 0 === a
+                                                                ? void 0
+                                                                : a.parentElement,
+                                                        d = JSON.parse(
+                                                            (null == o ? void 0 : o.getAttribute('data-track')) || '{}'
+                                                        );
+                                                    (d.obj_num = null == t ? void 0 : t.getECPM()),
+                                                        (d.obj_type = t ? 0 : 1),
+                                                        null == o || o.setAttribute('data-track', JSON.stringify(d));
+                                                } catch (e) {
+                                                    console.log(e);
+                                                }
+                                                var c = m.value,
+                                                    u = p.value,
+                                                    v = h.value,
+                                                    C = b.value,
+                                                    V = y.value,
+                                                    k = g.value,
+                                                    P = t.getIconUrl();
+                                                c.src = P;
+                                                var j = t.getTitle();
+                                                u.textContent = j;
+                                                var T = t.getDescription();
+                                                C.textContent = T;
+                                                var w = t.getImageUrl();
+                                                (V.src = w),
+                                                    (V.style.display = 'unset'),
+                                                    (v.style.backgroundImage = 'url(' + w + ')'),
+                                                    P && j && T && w
+                                                        ? (t.bindAdToView({
+                                                              containerView: i,
+                                                              clickableElements: [i],
+                                                              adEventListener: {
+                                                                  onExpose: function () {
+                                                                      null == f ||
+                                                                          f.ubcAdView({
+                                                                              value: 'feed_ad_callback',
+                                                                              ext: {
+                                                                                  commonParams: r(
+                                                                                      r({}, e.adCommonTrackParams),
+                                                                                      {
+                                                                                          index_no: e.data.adFloor,
+                                                                                          obj_src: 'ylh',
+                                                                                          obj_id: e.data.pid,
+                                                                                          obj_num:
+                                                                                              null == t
+                                                                                                  ? void 0
+                                                                                                  : t.getECPM()
+                                                                                      }
+                                                                                  )
+                                                                              }
+                                                                          }),
+                                                                          f.view(
+                                                                              r(
+                                                                                  r(
+                                                                                      { key: 'feed_ad_callback' },
+                                                                                      e.adCommonTrackParams
+                                                                                  ),
+                                                                                  {
+                                                                                      index_no: e.data.adFloor,
+                                                                                      obj_src: 'ylh',
+                                                                                      obj_id: e.data.pid,
+                                                                                      obj_num:
+                                                                                          null == t
+                                                                                              ? void 0
+                                                                                              : t.getECPM()
+                                                                                  }
+                                                                              )
+                                                                          );
+                                                                  },
+                                                                  onClick: function () {
+                                                                      null == f ||
+                                                                          f.ubcAdClick({
+                                                                              value: 'feed_ad_callback_click',
+                                                                              ext: {
+                                                                                  commonParams: r(
+                                                                                      r({}, e.adCommonTrackParams),
+                                                                                      {
+                                                                                          index_no: e.data.adFloor,
+                                                                                          obj_src: 'ylh',
+                                                                                          obj_id: e.data.pid,
+                                                                                          obj_num:
+                                                                                              null == t
+                                                                                                  ? void 0
+                                                                                                  : t.getECPM()
+                                                                                      }
+                                                                                  )
+                                                                              }
+                                                                          }),
+                                                                          null == f ||
+                                                                              f.click(
+                                                                                  r(
+                                                                                      r(
+                                                                                          {
+                                                                                              key:
+                                                                                                  'feed_ad_callback_click'
+                                                                                          },
+                                                                                          e.adCommonTrackParams
+                                                                                      ),
+                                                                                      {
+                                                                                          index_no: e.data.adFloor,
+                                                                                          obj_src: 'ylh',
+                                                                                          obj_id: e.data.pid,
+                                                                                          obj_num:
+                                                                                              null == t
+                                                                                                  ? void 0
+                                                                                                  : t.getECPM()
+                                                                                      }
+                                                                                  )
+                                                                              );
+                                                                  },
+                                                                  onError: function (a) {
+                                                                      console.error('[广告]: Error Tracked:', a),
+                                                                          null == f ||
+                                                                              f.ubcAdView({
+                                                                                  value: 'feed_ad_callback',
+                                                                                  ext: {
+                                                                                      commonParams: r(
+                                                                                          r({}, e.adCommonTrackParams),
+                                                                                          {
+                                                                                              index_no: e.data.adFloor,
+                                                                                              obj_src: 'ylh',
+                                                                                              obj_id: e.data.pid,
+                                                                                              obj_num:
+                                                                                                  null == t
+                                                                                                      ? void 0
+                                                                                                      : t.getECPM(),
+                                                                                              obj_no: a.code
+                                                                                          }
+                                                                                      )
+                                                                                  }
+                                                                              }),
+                                                                          f.view(
+                                                                              r(
+                                                                                  r(
+                                                                                      { key: 'feed_ad_callback' },
+                                                                                      e.adCommonTrackParams
+                                                                                  ),
+                                                                                  {
+                                                                                      index_no: e.data.adFloor,
+                                                                                      obj_src: 'ylh',
+                                                                                      obj_id: e.data.pid,
+                                                                                      obj_num:
+                                                                                          null == t
+                                                                                              ? void 0
+                                                                                              : t.getECPM(),
+                                                                                      obj_no: a.code
+                                                                                  }
+                                                                              )
+                                                                          );
+                                                                  }
+                                                              }
+                                                          }),
+                                                          t.hasVideo() &&
+                                                              (V && (V.style.display = 'none'),
+                                                              k && (k.style.display = 'unset'),
+                                                              t.bindMediaView({
+                                                                  mediaView: k,
+                                                                  videoOption: { muted: !0, autoplay: !1 },
+                                                                  mediaListener: {
+                                                                      onPlay: function () {},
+                                                                      onPause: function () {},
+                                                                      onCompleted: function () {},
+                                                                      onError: function (e) {
+                                                                          console.error('[广告]: 播放失败:', e);
+                                                                      },
+                                                                      onReady: function () {}
+                                                                  }
+                                                              }),
+                                                              e.videoPlayerInstance &&
+                                                                  n.$nextTick(function () {
+                                                                      var t;
+                                                                      (_ = k.querySelector('video')) &&
+                                                                          (null ===
+                                                                              (t =
+                                                                                  null == e
+                                                                                      ? void 0
+                                                                                      : e.videoPlayerInstance) ||
+                                                                              void 0 === t ||
+                                                                              t.registerVideo(_));
+                                                                  })))
+                                                        : (l.value = !1);
+                                            }
+                                        })(t);
+                                    });
+                            },
+                            { immediate: !0 }
+                        ),
+                            c(function () {
+                                var t,
+                                    i,
+                                    n = r(r({}, e.adCommonTrackParams), {
+                                        index_no: e.data.adFloor,
+                                        obj_src: 'ylh',
+                                        obj_id: e.data.pid
+                                    }),
+                                    o =
+                                        null === (t = null == s ? void 0 : s.value) || void 0 === t
+                                            ? void 0
+                                            : t.parentElement;
+                                null == o || o.setAttribute('data-track', JSON.stringify(n)),
+                                    a('ad-mounted', null === (i = s.value) || void 0 === i ? void 0 : i.parentElement);
+                            }),
+                            u(function () {
+                                var t;
+                                _ &&
+                                    (null === (t = null == e ? void 0 : e.videoPlayerInstance) ||
+                                        void 0 === t ||
+                                        t.unregisterVideo(_));
+                            });
+                        return {
+                            actionType: i.b,
+                            adContainerRef: s,
+                            adAvatarDomRef: m,
+                            adTitleDomRef: p,
+                            adDescriptionDomRef: b,
+                            adContentDomRef: h,
+                            adImgDomRef: y,
+                            adVedioDomRef: g,
+                            EmptyPng: o.a,
+                            isShow: l,
+                            changeCurThread: function (t, i) {
+                                var n, o, l, s, d, c, u, v;
+                                void 0 === i && (i = !1),
+                                    a('change-thread', t, i),
+                                    null == f ||
+                                        f.ubcAdClick({
+                                            value: 'feed_ad_feedback_click',
+                                            ext: {
+                                                commonParams: r(r({}, e.adCommonTrackParams), {
+                                                    index_no:
+                                                        null === (n = null == e ? void 0 : e.data) || void 0 === n
+                                                            ? void 0
+                                                            : n.adFloor,
+                                                    obj_src: 'ylh',
+                                                    obj_id:
+                                                        null === (o = null == e ? void 0 : e.data) || void 0 === o
+                                                            ? void 0
+                                                            : o.pid,
+                                                    obj_num:
+                                                        null ===
+                                                            (s =
+                                                                null === (l = null == e ? void 0 : e.data) ||
+                                                                void 0 === l
+                                                                    ? void 0
+                                                                    : l.adInstance) || void 0 === s
+                                                            ? void 0
+                                                            : s.getECPM()
+                                                })
+                                            }
+                                        }),
+                                    null == f ||
+                                        f.click(
+                                            r(r({ key: 'feed_ad_feedback_click' }, e.adCommonTrackParams), {
+                                                index_no:
+                                                    null === (d = null == e ? void 0 : e.data) || void 0 === d
+                                                        ? void 0
+                                                        : d.adFloor,
+                                                obj_src: 'ylh',
+                                                obj_id:
+                                                    null === (c = null == e ? void 0 : e.data) || void 0 === c
+                                                        ? void 0
+                                                        : c.pid,
+                                                obj_num:
+                                                    null ===
+                                                        (v =
+                                                            null === (u = null == e ? void 0 : e.data) || void 0 === u
+                                                                ? void 0
+                                                                : u.adInstance) || void 0 === v
+                                                        ? void 0
+                                                        : v.getECPM()
+                                            })
+                                        );
+                            },
+                            handleAdClick: function () {
+                                var t, a;
+                                null == f ||
+                                    f.ubcAdClick({
+                                        value: 'feed_ad_click',
+                                        ext: {
+                                            commonParams: r(r({}, e.adCommonTrackParams), {
+                                                index_no: e.data.adFloor,
+                                                obj_src: 'ylh',
+                                                obj_id: e.data.pid,
+                                                obj_num:
+                                                    null === (t = e.data.adInstance) || void 0 === t
+                                                        ? void 0
+                                                        : t.getECPM()
+                                            })
+                                        }
+                                    }),
+                                    null == f ||
+                                        f.click(
+                                            r(r({ key: 'feed_ad_click' }, e.adCommonTrackParams), {
+                                                index_no: e.data.adFloor,
+                                                obj_src: 'ylh',
+                                                obj_id: e.data.pid,
+                                                obj_num:
+                                                    null === (a = e.data.adInstance) || void 0 === a
+                                                        ? void 0
+                                                        : a.getECPM()
+                                            })
+                                        );
+                            }
+                        };
+                    }
+                }),
+                p = (a('core:1586'), a('core:2')),
+                b = Object(p.a)(
+                    m,
+                    function () {
+                        var e = this,
+                            t = e.$createElement,
+                            a = e._self._c || t;
+                        return e.isShow
+                            ? a(
+                                  'div',
+                                  {
+                                      ref: 'adContainerRef',
+                                      class: ['ylh-ad-container', e.fr],
+                                      on: { click: e.handleAdClick }
+                                  },
+                                  [
+                                      'pb' === e.fr
+                                          ? [
+                                                a('div', { staticClass: 'pb-ad-wrapper' }, [
+                                                    a('div', { staticClass: 'ad-pb-title-wrapper' }, [
+                                                        a('div', { staticClass: 'ad-avatar-wrapper' }, [
+                                                            a('div', { staticClass: 'avatar' }, [
+                                                                a('img', {
+                                                                    ref: 'adAvatarDomRef',
+                                                                    staticClass: 'avatar-img',
+                                                                    attrs: { src: e.EmptyPng, alt: '' }
+                                                                })
+                                                            ])
+                                                        ]),
+                                                        a('span', { ref: 'adTitleDomRef', staticClass: 'ad-title' })
+                                                    ]),
+                                                    a('div', { staticClass: 'ad-comment-content' }, [
+                                                        a('div', {
+                                                            ref: 'adDescriptionDomRef',
+                                                            staticClass: 'ad-description'
+                                                        }),
+                                                        a('div', { staticClass: 'ad-content-wrapper' }, [
+                                                            a(
+                                                                'div',
+                                                                {
+                                                                    ref: 'adContentDomRef',
+                                                                    staticClass: 'ad-content',
+                                                                    style: {
+                                                                        height: e.adHeight + 'px',
+                                                                        width: e.adWidth + 'px'
+                                                                    }
+                                                                },
+                                                                [
+                                                                    a('img', {
+                                                                        ref: 'adImgDomRef',
+                                                                        staticClass: 'ad-content-img',
+                                                                        attrs: { src: '', alt: '' }
+                                                                    }),
+                                                                    a('div', {
+                                                                        ref: 'adVedioDomRef',
+                                                                        staticClass: 'ad-content-vedio-wrapper'
+                                                                    })
+                                                                ]
+                                                            )
+                                                        ]),
+                                                        a('div', { staticClass: 'ad-pb-comments-desc' }, [
+                                                            e._m(0),
+                                                            a('div', { staticClass: 'comment-desc-right' }, [
+                                                                a(
+                                                                    'span',
+                                                                    {
+                                                                        class: [
+                                                                            e.data.isAgree ? 'red' : '',
+                                                                            'zan-container',
+                                                                            'opera-container'
+                                                                        ],
+                                                                        on: {
+                                                                            click: function (t) {
+                                                                                return (
+                                                                                    t.stopPropagation(),
+                                                                                    e.changeCurThread(
+                                                                                        'agree',
+                                                                                        e.data.isAgree
+                                                                                    )
+                                                                                );
+                                                                            }
+                                                                        }
+                                                                    },
+                                                                    [
+                                                                        a('icon', {
+                                                                            staticClass: 'icon mr',
+                                                                            attrs: {
+                                                                                name: e.data.isAgree
+                                                                                    ? e.actionType.AGREED
+                                                                                    : e.actionType.AGREED_COMMENT
+                                                                            }
+                                                                        }),
+                                                                        a('span', [
+                                                                            e._v(' ' + e._s(e.data.agreeNum) + ' ')
+                                                                        ])
+                                                                    ],
+                                                                    1
+                                                                ),
+                                                                a(
+                                                                    'span',
+                                                                    {
+                                                                        staticClass: 'reply-container opera-container',
+                                                                        on: {
+                                                                            click: function (e) {
+                                                                                e.stopPropagation();
+                                                                            }
+                                                                        }
+                                                                    },
+                                                                    [
+                                                                        a('icon', {
+                                                                            staticClass: 'icon mr',
+                                                                            attrs: { name: 'comment_comment' }
+                                                                        }),
+                                                                        a('span', { staticClass: 'reply' }, [
+                                                                            e._v('回复')
+                                                                        ])
+                                                                    ],
+                                                                    1
+                                                                ),
+                                                                a(
+                                                                    'span',
+                                                                    {
+                                                                        staticClass: 'close',
+                                                                        on: {
+                                                                            click: function (t) {
+                                                                                return (
+                                                                                    t.stopPropagation(),
+                                                                                    e.changeCurThread('delete')
+                                                                                );
+                                                                            }
+                                                                        }
+                                                                    },
+                                                                    [
+                                                                        a('icon', {
+                                                                            staticClass: 'icon',
+                                                                            attrs: { name: 'icon_card_close' }
+                                                                        })
+                                                                    ],
+                                                                    1
+                                                                )
+                                                            ])
+                                                        ])
+                                                    ])
+                                                ])
+                                            ]
+                                          : [
+                                                a('div', { staticClass: 'ad-card' }, [
+                                                    a('div', { staticClass: 'ad-card-wrapper' }, [
+                                                        a('div', { staticClass: 'ad-title-wrapper' }, [
+                                                            a('div', { staticClass: 'ad-avatar-wrapper' }, [
+                                                                a('div', { staticClass: 'avatar' }, [
+                                                                    a('img', {
+                                                                        ref: 'adAvatarDomRef',
+                                                                        staticClass: 'avatar-img',
+                                                                        attrs: { src: e.EmptyPng, alt: '' }
+                                                                    })
+                                                                ])
+                                                            ]),
+                                                            a('div', { staticClass: 'ad-info-wrapper' }, [
+                                                                a('div', {
+                                                                    ref: 'adTitleDomRef',
+                                                                    staticClass: 'ad-title'
+                                                                }),
+                                                                a('div', { staticClass: 'ad-info' }, [e._v('广告')])
+                                                            ]),
+                                                            a('div', { staticClass: 'view-btn' }, [e._v(' 查看 ')])
+                                                        ]),
+                                                        a('div', {
+                                                            ref: 'adDescriptionDomRef',
+                                                            staticClass: 'ad-description'
+                                                        }),
+                                                        a('div', { staticClass: 'ad-content-wrapper' }, [
+                                                            a(
+                                                                'div',
+                                                                {
+                                                                    ref: 'adContentDomRef',
+                                                                    staticClass: 'ad-content',
+                                                                    style: { width: (455 / 685) * 100 + '%' }
+                                                                },
+                                                                [
+                                                                    a('img', {
+                                                                        ref: 'adImgDomRef',
+                                                                        staticClass: 'ad-content-img',
+                                                                        attrs: { src: '', alt: '' }
+                                                                    }),
+                                                                    a('div', {
+                                                                        ref: 'adVedioDomRef',
+                                                                        staticClass: 'ad-content-vedio-wrapper'
+                                                                    })
+                                                                ]
+                                                            )
+                                                        ]),
+                                                        a('div', { staticClass: 'action-bar-container' }, [
+                                                            a('div', { staticClass: 'action-bar-warp' }, [
+                                                                a(
+                                                                    'div',
+                                                                    {
+                                                                        staticClass: 'action-item-wrapper',
+                                                                        on: {
+                                                                            click: function (e) {
+                                                                                e.stopPropagation();
+                                                                            }
+                                                                        }
+                                                                    },
+                                                                    [
+                                                                        a(
+                                                                            'div',
+                                                                            {
+                                                                                staticClass:
+                                                                                    'action-item action-item-disabled'
+                                                                            },
+                                                                            [
+                                                                                a('icon', {
+                                                                                    staticClass: 'action-icon',
+                                                                                    attrs: { name: e.actionType.SHARE }
+                                                                                }),
+                                                                                a(
+                                                                                    'span',
+                                                                                    { class: ['action-number'] },
+                                                                                    [e._v(' 分享 ')]
+                                                                                )
+                                                                            ],
+                                                                            1
+                                                                        )
+                                                                    ]
+                                                                ),
+                                                                a(
+                                                                    'div',
+                                                                    {
+                                                                        staticClass: 'action-item-wrapper',
+                                                                        on: {
+                                                                            click: function (e) {
+                                                                                e.stopPropagation();
+                                                                            }
+                                                                        }
+                                                                    },
+                                                                    [
+                                                                        a(
+                                                                            'div',
+                                                                            {
+                                                                                staticClass:
+                                                                                    'action-item action-item-disabled'
+                                                                            },
+                                                                            [
+                                                                                a('icon', {
+                                                                                    staticClass: 'action-icon',
+                                                                                    attrs: {
+                                                                                        name: e.actionType.COMMENT
+                                                                                    }
+                                                                                }),
+                                                                                a(
+                                                                                    'span',
+                                                                                    { class: ['action-number'] },
+                                                                                    [e._v(' 评论 ')]
+                                                                                )
+                                                                            ],
+                                                                            1
+                                                                        )
+                                                                    ]
+                                                                ),
+                                                                a('div', { staticClass: 'action-item-wrapper' }, [
+                                                                    a(
+                                                                        'div',
+                                                                        {
+                                                                            class: [
+                                                                                'action-item',
+                                                                                'no-disabled',
+                                                                                e.data.isAgree && 'has_agree'
+                                                                            ],
+                                                                            on: {
+                                                                                click: function (t) {
+                                                                                    return (
+                                                                                        t.stopPropagation(),
+                                                                                        e.changeCurThread(
+                                                                                            'agree',
+                                                                                            e.data.isAgree
+                                                                                        )
+                                                                                    );
+                                                                                }
+                                                                            }
+                                                                        },
+                                                                        [
+                                                                            a('icon', {
+                                                                                staticClass: 'action-icon',
+                                                                                attrs: {
+                                                                                    name: e.data.isAgree
+                                                                                        ? e.actionType.AGREED
+                                                                                        : e.actionType.AGREE
+                                                                                }
+                                                                            }),
+                                                                            a('span', { class: ['action-number'] }, [
+                                                                                e._v(' ' + e._s(e.data.agreeNum) + ' ')
+                                                                            ])
+                                                                        ],
+                                                                        1
+                                                                    )
+                                                                ])
+                                                            ]),
+                                                            a(
+                                                                'div',
+                                                                {
+                                                                    staticClass: 'hover-close',
+                                                                    on: {
+                                                                        click: function (t) {
+                                                                            return (
+                                                                                t.stopPropagation(),
+                                                                                e.changeCurThread('delete')
+                                                                            );
+                                                                        }
+                                                                    }
+                                                                },
+                                                                [
+                                                                    a('icon', {
+                                                                        staticClass: 'list-back',
+                                                                        attrs: { name: 'frs_list_close' }
+                                                                    })
+                                                                ],
+                                                                1
+                                                            )
+                                                        ])
+                                                    ])
+                                                ])
+                                            ]
+                                  ],
+                                  2
+                              )
+                            : e._e();
+                    },
+                    [
+                        function () {
+                            var e = this.$createElement,
+                                t = this._self._c || e;
+                            return t('div', { staticClass: 'comment-desc-left' }, [t('span', [this._v('广告')])]);
+                        }
+                    ],
+                    !1,
+                    null,
+                    'e6c75206',
+                    null
+                );
+            t.a = b.exports;
+        },
+        'core:1586': function (e, t, a) {
+            'use strict';
+            var i = a('core:1411');
+            a.n(i).a;
+        }
+    }
+]);
